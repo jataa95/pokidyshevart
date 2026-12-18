@@ -3,28 +3,44 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Fades in every `.rv` element as it scrolls into view. */
+/**
+ * - `.rv` / `.rv-img` fade or wipe in once, when they enter the viewport.
+ * - `.therm` images "heat up" into colour while they sit in the middle band of the screen.
+ */
 export default function Reveal() {
   const path = usePathname();
   useEffect(() => {
-    const els = () => document.querySelectorAll<HTMLElement>(".rv:not(.in)");
-    const io = new IntersectionObserver(
+    const once = new IntersectionObserver(
       (es) =>
         es.forEach((e) => {
           if (e.isIntersecting) {
             e.target.classList.add("in");
-            io.unobserve(e.target);
+            once.unobserve(e.target);
           }
         }),
-      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: "0px 0px -6% 0px" },
     );
-    els().forEach((el) => io.observe(el));
+    const heat = new IntersectionObserver(
+      (es) => es.forEach((e) => e.target.classList.toggle("heated", e.isIntersecting)),
+      { rootMargin: "-30% 0px -30% 0px" },
+    );
+    const scan = () => {
+      document.querySelectorAll(".rv:not(.in), .rv-img:not(.in)").forEach((el) => once.observe(el));
+      document.querySelectorAll(".therm").forEach((el) => heat.observe(el));
+    };
+    scan();
     const atEnd = () => {
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 40) els().forEach((el) => el.classList.add("in"));
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40)
+        document.querySelectorAll(".rv:not(.in), .rv-img:not(.in)").forEach((el) => el.classList.add("in"));
     };
     window.addEventListener("scroll", atEnd, { passive: true });
+    // content swapped by client components (filters) needs observing too
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
     return () => {
-      io.disconnect();
+      once.disconnect();
+      heat.disconnect();
+      mo.disconnect();
       window.removeEventListener("scroll", atEnd);
     };
   }, [path]);

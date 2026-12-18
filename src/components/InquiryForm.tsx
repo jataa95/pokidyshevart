@@ -3,7 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { WORKS } from "@/lib/works";
-import { Arrow } from "./Icons";
 
 /** Opens the visitor's mail app with the inquiry filled in. */
 export default function InquiryForm({ email }: { email: string }) {
@@ -41,8 +40,8 @@ export default function InquiryForm({ email }: { email: string }) {
         Message
         <textarea name="message" required />
       </label>
-      <button className="btn btn-grad" type="submit" style={{ justifySelf: "start" }}>
-        Send inquiry <Arrow />
+      <button className="btn hotbtn" type="submit" style={{ justifySelf: "start" }}>
+        Send inquiry →
       </button>
     </form>
   );

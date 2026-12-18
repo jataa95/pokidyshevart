@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef } from "react";
 
 export type Slide = { src: string; title: string; medium: string };
-
 type Props = { slides: Slide[]; index: number | null; onChange: (i: number | null) => void };
 
 export default function Lightbox({ slides, index, onChange }: Props) {
@@ -33,31 +32,15 @@ export default function Lightbox({ slides, index, onChange }: Props) {
   if (!open) return null;
   const s = slides[index];
   return (
-    <div
-      className="lb open"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Artwork viewer"
-      onClick={(e) => e.target === e.currentTarget && onChange(null)}
-    >
-      <button ref={closeRef} className="x" aria-label="Close" onClick={() => onChange(null)}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M6 6l12 12M18 6L6 18" /></svg>
-      </button>
-      {slides.length > 1 && (
-        <button className="pv" aria-label="Previous" onClick={() => go(-1)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M15 6l-6 6 6 6" /></svg>
-        </button>
-      )}
+    <div className="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer" onClick={(e) => e.target === e.currentTarget && onChange(null)}>
+      <button ref={closeRef} className="ctl x" onClick={() => onChange(null)}>Close ×</button>
+      {slides.length > 1 && <button className="ctl pv" onClick={() => go(-1)} aria-label="Previous">← Prev</button>}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/images/${s.src}`} alt={`${s.title}, ${s.medium}`} />
-      {slides.length > 1 && (
-        <button className="nx" aria-label="Next" onClick={() => go(1)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M9 6l6 6-6 6" /></svg>
-        </button>
-      )}
+      <img key={s.src} src={`/images/${s.src}`} alt={`${s.title}, ${s.medium}`} style={{ animation: "fade .5s" }} />
+      {slides.length > 1 && <button className="ctl nx" onClick={() => go(1)} aria-label="Next">Next →</button>}
       <div className="cap">
         <b>{s.title}</b>
-        <span>{s.medium}</span>
+        <span className="mono dim">{s.medium} · {index + 1}/{slides.length}</span>
       </div>
     </div>
   );

@@ -1,175 +1,141 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow, External } from "@/components/Icons";
-import WorkCard from "@/components/WorkCard";
-import Collect from "@/components/Collect";
-import { INSTAGRAM, SERIES, WORKS } from "@/lib/works";
+import HScroll from "@/components/HScroll";
+import Lantern from "@/components/Lantern";
+import Therm from "@/components/Therm";
+import WarmText from "@/components/WarmText";
+import WorkIndex from "@/components/WorkIndex";
 
-const MARQUEE = [
-  "Carefree Strolls at the Edge of the Night",
-  "Tempera on Canvas",
-  "Dark Night of the Soul",
-  "Light and Warmth",
-  "Thermography",
-  "St. Petersburg Academy of Arts",
-];
-
-const SERIES_CARDS = [
-  { key: "painting", img: "strolls-tide.jpg", href: "/works?series=painting", cta: "Explore" },
-  { key: "thermo", img: "warm-touch.jpg", href: "/light-and-warmth", cta: "Read the project" },
-  { key: "cold", img: "table.jpg", href: "/works?series=cold", cta: "Explore" },
+const PLATES = [
+  { src: "strolls-full.jpg", kind: "wide", title: "Carefree Strolls at the Edge of the Night", ru: "Беззаботные прогулки на краю ночи", slug: "carefree-strolls-at-the-edge-of-the-night", n: "I.01" },
+  { src: "strolls-swimmer.jpg", kind: "small", title: "Edge of the Night, detail", slug: "carefree-strolls-at-the-edge-of-the-night", n: "I.02" },
+  { src: "darknight-1.jpg", kind: "tall", title: "Dark Night of the Soul", ru: "Тёмная ночь души", slug: "dark-night-of-the-soul", n: "I.03" },
+  { src: "darknight-full.jpg", kind: "wide", title: "Dark Night of the Soul, full canvas", slug: "dark-night-of-the-soul", n: "I.04" },
+  { src: "untitled.jpg", kind: "tall", title: "Untitled", ru: "Без названия", slug: "untitled-2026", n: "I.05" },
+  { src: "untitled-studio.jpg", kind: "small", title: "Untitled, in the studio", slug: "untitled-2026", n: "I.06" },
 ] as const;
 
 export default function Home() {
-  const [strolls, night, untitled] = WORKS;
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <p className="eyebrow line rv">Contemporary painter · St. Petersburg</p>
-            <h1 className="rv">
-              The light <span className="g">people carry</span> into the dark.
-            </h1>
-            <span className="underline rv" aria-hidden="true" />
-            <p className="lede rv">
-              Paintings and thermography by <b>Ivan Pokidyshev</b>. Glowing human figures on night shores and in deep
-              forests, painted in tempera, and a long-running project that makes human warmth visible.
-            </p>
-            <div className="cta rv">
-              <Link className="btn btn-grad" href="/works">
-                Explore the works <Arrow />
-              </Link>
-              <Link className="btn btn-ghost" href="/contact">
-                Inquire about a work
-              </Link>
-            </div>
-            <dl className="facts rv">
-              <div><dt>Tempera</dt><dd>and oil on canvas</dd></div>
-              <div><dt>Thermography</dt><dd>Light and Warmth, since 2018</dd></div>
-              <div><dt>Academy</dt><dd>St. Petersburg Academy of Arts</dd></div>
-            </dl>
-          </div>
-          <div className="stack rv">
-            <figure className="s1">
-              <Image src="/images/darknight-1.jpg" alt="Detail of Dark Night of the Soul: a glowing figure walking through a dark pine forest" fill priority sizes="(max-width:1000px) 50vw, 25vw" />
-            </figure>
-            <figure className="s2">
-              <Image src="/images/strolls-shore.jpg" alt="Detail of Carefree Strolls at the Edge of the Night: glowing figures on a night beach" fill priority sizes="(max-width:1000px) 50vw, 25vw" />
-            </figure>
-            <figure className="s3">
-              <Image src="/images/untitled.jpg" alt="Untitled, 2026: a sleeping head that glows amber against black" fill priority sizes="(max-width:1000px) 60vw, 30vw" />
-            </figure>
-            <figcaption>Untitled · tempera and oil on canvas · 2026</figcaption>
-          </div>
-        </div>
+      <Lantern
+        src="/images/strolls-full.jpg"
+        alt="Carefree Strolls at the Edge of the Night: walkers glowing like lanterns on a night shore"
+        caption={<>Fig. 1 — Carefree Strolls at the Edge of the Night<br />Tempera on canvas, 2026</>}
+      >
+        <h1 className="display">
+          Light <span className="hot">in</span>
+          <span className="l2">the dark</span>
+        </h1>
+      </Lantern>
+
+      <section className="statement">
+        <p className="mono dim label">( Statement )</p>
+        <WarmText text="Ivan Pokidyshev paints people as *sources* *of* *light* — walkers on a night shore, figures in a pine forest — and with a thermal camera he records the *warmth* that passes from one body to another." />
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="track">
-          {[...MARQUEE, ...MARQUEE].map((m, i) => (
-            <span key={i}>{m}</span>
+      {/* Room I */}
+      <section className="room-i" aria-label="Room I, Night Paintings">
+        <HScroll>
+          <div className="intro">
+            <p className="num">I</p>
+            <h2>
+              Night <span className="hot">Paintings</span>
+            </h2>
+            <p className="mono dim">Tempera &amp; oil on canvas · 2026<br />Keep scrolling →</p>
+          </div>
+          {PLATES.map((p) => (
+            <figure key={p.n} className={`plate ${p.kind}`}>
+              <Link href={`/works/${p.slug}`} className="img" aria-label={p.title} style={{ display: "block" }}>
+                <Image src={`/images/${p.src}`} alt={p.title} fill sizes={p.kind === "wide" ? "60vw" : "35vw"} />
+              </Link>
+              <figcaption>
+                <span>
+                  <b>{p.title}</b>
+                  {"ru" in p && <span className="ru">{p.ru}</span>}
+                </span>
+                <span className="mono dim">{p.n}</span>
+              </figcaption>
+            </figure>
           ))}
-        </div>
-      </div>
-
-      <section className="light">
-        <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="eyebrow heat rv">New paintings · 2026</p>
-              <h2 className="rv">Figures made of <i>light.</i></h2>
-            </div>
-            <Link className="btn btn-dark rv" href="/works">
-              View all works <Arrow />
-            </Link>
-          </div>
-          <div className="cards">
-            <WorkCard work={strolls} />
-            <WorkCard work={night} />
-            <WorkCard work={untitled} tag="In the studio" />
-            <WorkCard work={WORKS[4]} tag="Print" />
-          </div>
-        </div>
+        </HScroll>
       </section>
 
-      <section className="series">
-        <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="eyebrow sea rv">Series</p>
-              <h2 className="rv">
-                Three bodies of work, <span className="g">one warmth.</span>
-              </h2>
-            </div>
-          </div>
-          <div className="series-grid">
-            {SERIES_CARDS.map((c) => (
-              <Link key={c.key} className="scard rv" href={c.href}>
-                <Image src={`/images/${c.img}`} alt="" fill sizes="(max-width:760px) 100vw, 33vw" />
-                <div className="over">
-                  <p className="count">{SERIES[c.key].medium}</p>
-                  <h3>{SERIES[c.key].name}</h3>
-                  <p>{SERIES[c.key].blurb}</p>
-                  <span className="go">{c.cta} <Arrow /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
+      {/* Room II */}
+      <section className="room-ii" aria-label="Room II, Light and Warmth">
+        <div className="room-head">
+          <p className="num">II</p>
+          <h2 className="rv">
+            Light &amp; <span className="hot">Warmth</span>
+            <span className="ru" style={{ display: "block", fontSize: ".4em", marginTop: 12 }}>Свет и тепло · since 2018</span>
+          </h2>
+          <p className="mono dim rv">Thermography. Hover, or let an image reach the middle of the screen, and it warms into colour.</p>
         </div>
-      </section>
-
-      <section className="project">
-        <div className="wrap proj-grid">
-          <div>
-            <p className="eyebrow heat rv">The project · Свет и тепло</p>
-            <h2 className="rv">Light and <span className="g">Warmth.</span></h2>
-            <blockquote className="rv">
-              “The warm light that we see on thermograms allows us to see human warmth, vital energy flowing from one
-              figure to another.”
-            </blockquote>
-            <p className="rv">
-              First shown in 2018, the project looks at heat exchange as a form of human communication, with other
-              people and with the world around them.
+        <div className="collage">
+          <Therm className="c1 rv" src="warm-touch.jpg" alt="Warm Touch: two figures seated face to face, hands meeting" label="Warm Touch" sizes="(max-width:760px) 50vw, 42vw" />
+          <Therm className="c2 rv" src="mother.jpg" alt="Thermogram of a mother nursing her baby" label="Light and Warmth" />
+          <Therm className="c3 rv" src="hands.jpg" alt="Thermogram of two hands clasped" label="Light and Warmth" sizes="(max-width:760px) 50vw, 25vw" />
+          <Therm className="c4 rv" src="kiss.jpg" alt="Thermogram of two people kissing" label="Light and Warmth" sizes="(max-width:760px) 50vw, 25vw" />
+          <Therm className="c5 rv" src="bath.jpg" alt="Thermogram of a woman lying in a warm bath" label="Light and Warmth" />
+          <Therm className="c6 rv" src="violet-pair.jpg" alt="Thermogram in violet of a couple standing close" label="Light and Warmth" />
+          <Therm className="c7 rv" src="lw-handprint-frames.jpg" alt="Sequence of thermograms: a warm handprint left on a surface, fading frame by frame" label="Handprint, fading" sizes="(max-width:760px) 100vw, 50vw" />
+        </div>
+        <div className="quote-block">
+          <blockquote className="rv">
+            “The warm light that we see on thermograms allows us to see <span className="hot">human warmth</span>, vital energy flowing from one figure to another.”
+          </blockquote>
+          <div className="rv">
+            <p>First shown in 2018, the project treats heat exchange as a form of human communication — with other people, and with the world around them.</p>
+            <p>On a thermogram, warmth spills widely outward or, the other way round, fades away under the influence of emptiness and cold.</p>
+            <p style={{ marginTop: 30 }}>
+              <Link href="/light-and-warmth" className="mono link">Enter the project <span className="arr">→</span></Link>
             </p>
-            <div className="cta rv">
-              <Link className="btn btn-ghost" href="/light-and-warmth">
-                Read the project <Arrow />
-              </Link>
-            </div>
-          </div>
-          <div className="duo rv">
-            <div className="fill"><Image src="/images/mother.jpg" alt="Thermogram of a mother nursing her baby, glowing yellow and white" fill sizes="(max-width:1000px) 50vw, 25vw" /></div>
-            <div className="fill"><Image src="/images/cold-light.jpg" alt="Cold Light: thermogram in blue of a pregnant woman in profile" fill sizes="(max-width:1000px) 50vw, 25vw" /></div>
           </div>
         </div>
       </section>
 
-      <section className="about">
-        <div className="wrap about-grid">
-          <div className="fill rv">
-            <Image src="/images/artist-academy.jpg" alt="Ivan Pokidyshev standing in front of two of his paintings at the St. Petersburg Academy of Arts" fill sizes="(max-width:1000px) 100vw, 40vw" />
-          </div>
-          <div>
-            <p className="eyebrow heat rv">Meet the artist</p>
-            <blockquote className="rv">“Thermography, as a means, was ideally suited for visualizing this process.”</blockquote>
-            <p className="rv">
-              Ivan Pokidyshev is a painter based in St. Petersburg, where he teaches at the St. Petersburg Academy of
-              Arts. His recent paintings place small luminous figures in vast night landscapes.
-            </p>
-            <div className="cta rv" style={{ marginBottom: 0 }}>
-              <Link className="btn btn-ghost" href="/about">
-                Read his story <Arrow />
-              </Link>
-              <a className="btn btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
-                @pokidyshev_art <External />
-              </a>
-            </div>
-          </div>
+      {/* Room III */}
+      <section className="room-iii" aria-label="Room III, Cold Light">
+        <div className="room-head">
+          <p className="num">III</p>
+          <h2 className="rv">
+            Cold <span className="cold-text">Light</span>
+          </h2>
+          <p className="mono dim rv">Thermography, print · 2025–2026. The same camera, turned towards stillness.</p>
+        </div>
+        <div className="coldrow">
+          <Therm className="rv" src="cold-light.jpg" alt="Cold Light: a pregnant woman in profile, in blue" label="Cold Light" sizes="(max-width:1000px) 50vw, 25vw" />
+          <Therm className="rv" src="table.jpg" alt="A seated figure leaning on a table, in cold blue" label="Cold Light" sizes="(max-width:1000px) 50vw, 25vw" />
+          <Therm className="rv" src="long-hair.jpg" alt="A woman holding her long hair, in pale blue" label="Cold Light" sizes="(max-width:1000px) 50vw, 25vw" />
+          <Therm className="rv" src="three-graces.jpg" alt="Three figures in a dark forest, glowing pale" label="Cold Light" sizes="(max-width:1000px) 50vw, 25vw" />
         </div>
       </section>
 
-      <Collect />
+      {/* Index */}
+      <section className="index" aria-label="Index of works">
+        <div className="label mono dim">
+          <span>( Index of works )</span>
+          <Link href="/works" className="link">Full archive <span className="arr">→</span></Link>
+        </div>
+        <WorkIndex />
+      </section>
+
+      {/* Artist */}
+      <section className="artist" aria-label="The artist">
+        <div className="portrait rv-img">
+          <Image src="/images/artist-academy.jpg" alt="Ivan Pokidyshev in front of his paintings at the St. Petersburg Academy of Arts" fill sizes="(max-width:1000px) 100vw, 45vw" />
+        </div>
+        <div>
+          <p className="mono dim rv">( The artist )</p>
+          <h2 className="rv">
+            Ivan <span className="hot">Pokidyshev</span>
+          </h2>
+          <p className="rv">A painter based in St. Petersburg, where he teaches at the St. Petersburg Academy of Arts. His paintings place small luminous figures in vast night landscapes; his thermograms record the heat of the body and the way it passes between people.</p>
+          <p className="rv" style={{ marginTop: 30 }}>
+            <Link href="/about" className="mono link">Read more <span className="arr">→</span></Link>
+          </p>
+        </div>
+      </section>
     </>
   );
 }

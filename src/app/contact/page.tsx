@@ -1,51 +1,50 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { External, Instagram } from "@/components/Icons";
 import InquiryForm from "@/components/InquiryForm";
 import { CONTACT_EMAIL, INSTAGRAM } from "@/lib/works";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Ask about an original painting, a thermography print or an exhibition with Ivan Pokidyshev.",
+  description: "Write to Ivan Pokidyshev about a work, an exhibition or a commission.",
 };
 
 export default function Contact() {
   return (
-    <section className="page-head" style={{ minHeight: "80vh" }}>
-      <div className="wrap contact-grid">
-        <div>
-          <p className="eyebrow line rv">Contact</p>
-          <h1 className="rv">
-            Write to the <span className="g">studio.</span>
-          </h1>
-          <p className="lede rv">
-            Ask about an original painting, a thermography print, a commission or an exhibition. Ivan replies
-            personally.
-          </p>
-          <div className="panel rv" style={{ marginTop: 40 }}>
-            <h3>Instagram</h3>
-            <p>The quickest way to reach the studio is a direct message.</p>
-            <div className="cta" style={{ margin: "20px 0 0" }}>
-              <a className="btn btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
-                <Instagram /> @pokidyshev_art <External />
-              </a>
-            </div>
-          </div>
+    <>
+      <header className="page-top">
+        <p className="mono dim rv">( Contact )</p>
+        <h1 className="display rv">
+          Write to
+          <br />
+          <span className="hot">the studio</span>
+        </h1>
+        <div className="meta">
+          <p className="lead rv">About a work, an exhibition, a print, or a visit to the studio in St. Petersburg.</p>
         </div>
-        <div className="panel rv">
-          <h3>Inquiry</h3>
+      </header>
+      <section className="contact">
+        <div>
+          <a className="channel rv" href={INSTAGRAM} target="_blank" rel="noreferrer">
+            <span className="mono dim">Instagram · direct messages</span>
+            <span className="big">@pokidyshev_art ↗</span>
+          </a>
+          {CONTACT_EMAIL && (
+            <a className="channel rv" href={`mailto:${CONTACT_EMAIL}`}>
+              <span className="mono dim">Email</span>
+              <span className="big">{CONTACT_EMAIL}</span>
+            </a>
+          )}
+        </div>
+        <div className="rv">
           {CONTACT_EMAIL ? (
             <Suspense>
               <InquiryForm email={CONTACT_EMAIL} />
             </Suspense>
           ) : (
-            <p>
-              An email inquiry form will appear here once the studio’s email address is set. Until then, please send a
-              message on Instagram.
-            </p>
+            <p className="dim" style={{ fontSize: 22 }}>The quickest way to reach Ivan is a direct message on Instagram. Mention the title of the work you are asking about.</p>
           )}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
