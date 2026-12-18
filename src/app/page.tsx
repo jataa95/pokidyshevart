@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import HScroll from "@/components/HScroll";
-import Lantern from "@/components/Lantern";
+import ArchHero from "@/components/ArchHero";
 import Therm from "@/components/Therm";
 import WarmText from "@/components/WarmText";
 import WorkIndex from "@/components/WorkIndex";
@@ -18,16 +18,7 @@ const PLATES = [
 export default function Home() {
   return (
     <>
-      <Lantern
-        src="/images/strolls-full.jpg"
-        alt="Carefree Strolls at the Edge of the Night: walkers glowing like lanterns on a night shore"
-        caption={<>Fig. 1 — Carefree Strolls at the Edge of the Night<br />Tempera on canvas, 2026</>}
-      >
-        <h1 className="display">
-          Light <span className="hot">in</span>
-          <span className="l2">the dark</span>
-        </h1>
-      </Lantern>
+      <ArchHero />
 
       <section className="statement">
         <p className="mono dim label">( Statement )</p>
